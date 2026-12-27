@@ -1,19 +1,19 @@
 /* offline.java
 
 Description:
-  A tool to decode the encrypted files that the reader downloads in the Firefox cache.
-  The reader stores each ebook page as encrypted .svgz files on disk.
-  This code saves the files in clear (unencrypted) format.
+	A tool to decode the encrypted files that the reader downloads in the Firefox cache.
+	The reader stores each ebook page as encrypted .svgz files on disk.
+	This code saves the files in clear (unencrypted) format.
 
 Dependencies (download JARs and place them alongside this file):
-  sqlite-jdbc  — https://github.com/xerial/sqlite-jdbc/releases
-  snappy-java  — https://github.com/xerial/snappy-java/releases
+	sqlite-jdbc  — https://github.com/xerial/sqlite-jdbc/releases
+	snappy-java  — https://github.com/xerial/snappy-java/releases
 
 Compile:
-  javac -cp .:sqlite-jdbc-*.jar:snappy-java-*.jar offline.java
+	javac -cp .:sqlite-jdbc-*.jar:snappy-java-*.jar offline.java
 
 Run:
-  java  -cp .:sqlite-jdbc-*.jar:snappy-java-*.jar offline
+	java  -cp .:sqlite-jdbc-*.jar:snappy-java-*.jar offline
 */
 
 import java.io.*;
