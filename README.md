@@ -8,8 +8,8 @@ Inspired by [this project](https://github.com/Leone25/zanichelli-downloader)
 ## Requirements
 
 The following two jars are needed in the current folder:
-snappy-java-build_sbt2_3.jar
-sqlite-jdbc-3.55.0.0-natives-all.jar
+snappy-java.jar-build_sbt2_3.jar
+sqlite-jdbc-3.55.0.0.jar
 
 ### Obtaining the required jars
 
@@ -30,5 +30,5 @@ Download the most recent release from [here](https://github.com/davidauz/zaniche
 
 ## How to use
 
-java 
+java  -jar target/offline.jar
 

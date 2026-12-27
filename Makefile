@@ -1,8 +1,11 @@
-TARGET     := target
-SQLITE_JAR := sqlite-jdbc-3.55.0.0-natives-all.jar
-SNAPPY_JAR := snappy-java.jar
-# CLASS PATH
-CP         := .:$(SQLITE_JAR):$(SNAPPY_JAR)
+TARGET      := target
+SQLITE_VER  := 3.55.0.0
+SNAPPY_VER  := 1.1.10.7
+
+SQLITE_JAR  := sqlite-jdbc-$(SQLITE_VER).jar
+SNAPPY_JAR  := snappy-java.jar
+
+MAVEN       := https://repo1.maven.org/maven2
 
 ifndef JAVA_HOME
 $(warning Set JAVA_HOME environment variable)
@@ -16,13 +19,25 @@ JAR   := $(JAVA_HOME)/bin/jar
 
 all: $(TARGET)/offline.jar
 
-$(TARGET)/offline.jar: offline.java
-	mkdir -p $(TARGET)
-	$(JAVAC) --release 21 -cp $(CP) -d $(TARGET) $<
-	$(JAR) cfe $@ offline -C $(TARGET) offline.class
+$(SQLITE_JAR):
+	curl -fL -o $@ $(MAVEN)/org/xerial/sqlite-jdbc/$(SQLITE_VER)/sqlite-jdbc-$(SQLITE_VER).jar
+
+$(SNAPPY_JAR):
+	curl -fL -o $@ $(MAVEN)/org/xerial/snappy/snappy-java/$(SNAPPY_VER)/snappy-java-$(SNAPPY_VER).jar
+
+$(TARGET)/offline.jar: offline.java $(SQLITE_JAR) $(SNAPPY_JAR)
+	mkdir -p $(TARGET)/fatjar
+	$(JAVAC) --release 21 -cp .:$(SQLITE_JAR):$(SNAPPY_JAR) -d $(TARGET) $<
+	cd $(TARGET)/fatjar && $(JAR) xf ../../$(SQLITE_JAR) && $(JAR) xf ../../$(SNAPPY_JAR)
+	cp $(TARGET)/offline.class $(TARGET)/fatjar/
+	$(JAR) cfe $@ offline -C $(TARGET)/fatjar .
 
 run: $(TARGET)/offline.jar
-	$(JAVA) -cp $(TARGET)/offline.jar:$(CP) offline
+	$(JAVA) -jar $<
 
 clean:
 	rm -rf $(TARGET)
+
+commit:
+	git add --all ; git commit
+
