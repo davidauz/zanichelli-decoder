@@ -4,6 +4,12 @@ This tool decodes the file downloaded for offline use.
 
 Inspired by [this project](https://github.com/Leone25/zanichelli-downloader)
 
+## Manifest
+
+I paid through the nose for this book, with real money.
+I downloaded it.
+Now it’s mine, and I can do whatever I want with it.
+
 
 ## Requirements
 
