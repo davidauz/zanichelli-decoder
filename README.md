@@ -13,22 +13,17 @@ Now it’s mine, and I can do whatever I want with it.
 
 ## Requirements
 
-The following two jars are needed in the current folder:
-snappy-java.jar-build_sbt2_3.jar
-sqlite-jdbc-3.55.0.0.jar
+The following jars are needed in the current folder:
+* batik-all-1.17.jar
+* pdfbox-app-3.0.4.jar
+* snappy-java.jar
+* sqlite-jdbc-3.55.0.0.jar
+* xml-apis-ext-1.3.04.jar
+* xmlgraphics-commons-2.9.jar
 
 ### Obtaining the required jars
 
-The Makefile is supposed to download them if missing.
-In alternative, sqlite-jdbc jar can be downloaded from: [here](https://github.com/xerial/sqlite-jdbc/releases)
-or:
-curl -L -o sqlite-jdbc-3.55.0.0.jar "https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar"
-
-snappy has to be compiled from source, but it is as easy as this: 
-
-git clone https://github.com/xerial/snappy-java.git
-cd snappy-java
-make
+The Makefile downloads the required jars if missing.
 
 
 ## Installation
@@ -37,5 +32,14 @@ Download the most recent release from [here](https://github.com/davidauz/zaniche
 
 ## How to use
 
-java  -jar target/offline.jar
+To decode encrypted files:
 
+```
+java  -jar target/offline.jar
+```
+
+To turn the decoded files into PDF:
+
+```
+java -jar target/offline_to_pdf.jar
+```
